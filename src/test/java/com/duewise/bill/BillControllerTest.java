@@ -1,15 +1,13 @@
-
 package com.duewise.bill;
 
 import com.duewise.bill.dto.BillResponse;
 import com.duewise.bill.dto.CreateBillRequest;
 import com.duewise.bill.dto.UpdateBillRequest;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
@@ -29,10 +27,7 @@ class BillControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @Autowired
-    private ObjectMapper objectMapper;
-
-    @MockBean
+    @MockitoBean
     private BillService billService;
 
     private BillResponse sampleResponse() {
@@ -40,7 +35,7 @@ class BillControllerTest {
                 1L,
                 "Electricity",
                 new BigDecimal("1250.50"),
-                LocalDate.of(2026, 12, 20),
+                LocalDate.of(2025, 12, 20),
                 "Utilities",
                 false,
                 Instant.parse("2026-12-01T10:00:00Z")
@@ -56,7 +51,7 @@ class BillControllerTest {
                 {
                   "title": "Electricity",
                   "amount": 1250.50,
-                  "dueDate": "2026-12-20",
+                  "dueDate": "2025-12-20",
                   "category": "Utilities"
                 }
                 """;
@@ -105,7 +100,7 @@ class BillControllerTest {
                 {
                   "title": "Electricity",
                   "amount": 1250.50,
-                  "dueDate": "2026-12-20",
+                  "dueDate": "2025-12-20",
                   "category": "Utilities",
                   "paid": false
                 }
@@ -136,7 +131,7 @@ class BillControllerTest {
                 {
                   "title": "",
                   "amount": -10,
-                  "dueDate": "2026-12-20",
+                  "dueDate": "2025-12-20",
                   "category": ""
                 }
                 """;
